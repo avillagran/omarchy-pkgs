@@ -9,7 +9,7 @@
 # cold-boot qualification on M1 and M2.
 
 # 7.3 on the aurora-silicon base, for the edge channel only. Sorts above
-# 7.3.0.aurora10 and 7.3.0.aurora9. The kernel release is 7.3.0-11-1-ARCH.
+# 7.3.0.aurora10 and 7.3.0.aurora9. The kernel release is 7.3.0-11-2-ARCH.
 _auroraver=7.3.0
 _aurorarel=11
 pkgrel=2
