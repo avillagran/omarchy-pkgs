@@ -1,0 +1,21 @@
+name: voice-match evidence
+on:
+  push:
+    branches: [ci/voice-match-evidence]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
+          - { arch: x86_64, runner: ubuntu-24.04 }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: |
+          OMARCHY_FORCE_BUILD=true bin/build --mirror edge --arch ${{ matrix.arch }} --package omarchy-voice-match
+          find build-output -name '*.pkg.tar.zst' | xargs ls -la
